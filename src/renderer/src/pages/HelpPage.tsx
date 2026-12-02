@@ -65,8 +65,8 @@ export function HelpPage(): ReactElement {
           <div className="card help-tile">
             <h3>哪些功能还没接入？</h3>
             <p>
-              MCP / 技能 / 插件 / Rules / 会话 / 个人看板 / 任务看板 / Code 工作区目前为入口占位，
-              将按 docs/06 路线图分阶段实现。
+              MCP / 技能 / 插件 / Rules / 会话 / 个人看板 / Code 工作区目前为入口占位；
+              任务看板已完成设计（docs/07），将按 docs/06 路线图分阶段实现。
             </p>
           </div>
         </div>

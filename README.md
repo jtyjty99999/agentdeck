@@ -16,6 +16,7 @@
 | [05 技术架构设计](docs/05-tech-architecture.md) | 技术选型、进程模型、代理、适配层、数据模型、安全 |
 | [06 复刻路线图](docs/06-replication-roadmap.md) | 分期计划、任务清单、验收标准、已确认决策 |
 | [07 任务看板设计](docs/07-task-board-design.md) | Mexus 参考、Markdown 看板、运行状态机、Claude Code 无头执行、IPC 与安全 |
+| [08 使用指南](docs/08-usage-guide.md) | 安装启动、CLI 检测、Provider 切换、编辑器、设置与常见问题（含界面截图） |
 | [prototype/](prototype/index.html) | 可点击交互原型（纯 HTML/CSS/JS，双击 `index.html` 打开） |
 
 ## 已确认决策

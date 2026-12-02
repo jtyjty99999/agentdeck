@@ -38,7 +38,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: '工作区',
     items: [
-      { page: 'taskboard', label: '任务看板', icon: 'columns', badge: '规划' },
+      { page: 'taskboard', label: '任务看板', icon: 'columns', badge: '设计' },
       { page: 'code', label: 'Code', icon: 'code', badge: '规划' },
     ],
   },
