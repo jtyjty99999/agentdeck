@@ -95,8 +95,12 @@ export async function listEditors(): Promise<EditorInfo[]> {
 
       let version: string | undefined
       try {
-        const { stdout } = await execFileAsync(cliPath, ['--version'], { timeout: 4000, maxBuffer: 512 * 1024 })
-        version = stdout.trim().split(/\r?\n/)[0] || undefined
+        const { stdout, stderr } = await execFileAsync(cliPath, ['--version'], {
+          timeout: 4000,
+          maxBuffer: 512 * 1024,
+        })
+        const lines = `${stdout}\n${stderr}`.split(/\r?\n/).map((line) => line.trim())
+        version = lines.find((line) => /^\d+\.\d+\.\d+/.test(line))
       } catch {
         version = undefined
       }
