@@ -1,0 +1,122 @@
+/* AgentDeck desktop additions on top of the prototype design system */
+
+/* Real macOS traffic lights sit at x=16; keep the drag region clear. */
+.titlebar { padding-left: 86px; }
+.titlebar button,
+.titlebar .user-chip,
+.titlebar a { -webkit-app-region: no-drag; }
+.titlebar-provider {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-3);
+}
+.titlebar-provider .dot { width: 6px; height: 6px; }
+
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.nav-item:focus-visible,
+.switch:focus-visible,
+.top-seg:focus-visible,
+.chip-tab:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+
+.app-loading {
+  height: 100vh; display: grid; place-items: center; background: var(--bg-app);
+}
+.app-loading-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; color: var(--text-2); }
+.spinner-lg {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--border-strong); border-top-color: var(--primary);
+  animation: spin .8s linear infinite;
+}
+.app-error { max-width: 460px; text-align: center; }
+.app-error h2 { margin: 0 0 8px; font-size: 16px; color: var(--text-1); }
+.app-error p { margin: 0 0 16px; font-size: 12.5px; color: var(--text-3); line-height: 1.7; }
+
+.page-head-actions { display: flex; align-items: center; gap: 8px; }
+.page-head-meta { font-size: 12px; color: var(--text-3); margin-right: 4px; }
+
+/* CLI page */
+.cli-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 12px; }
+.cli-grid > .card { margin-top: 0; }
+.status-line { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); margin-top: 10px; }
+.status-line .sep { color: var(--text-3); }
+.planned-row { display: flex; align-items: center; gap: 12px; padding: 13px 0 3px; border-top: 1px dashed var(--border); margin-top: 14px; }
+.planned-row .name { font-size: 13px; font-weight: 500; color: var(--text-2); }
+.planned-row p { margin: 2px 0 0; font-size: 11px; color: var(--text-3); }
+
+.launch-card .dir-row { margin-top: 0; }
+.launch-card .recent-dirs { margin-top: 12px; }
+.launch-actions { display: flex; gap: 8px; align-items: center; margin-top: 16px; flex-wrap: wrap; }
+.launch-hint { font-size: 11px; color: var(--text-3); }
+
+.editor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 14px; }
+.editor-card {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--bg-input);
+  min-width: 0;
+}
+.editor-card.missing { opacity: .55; }
+.editor-card .meta { min-width: 0; flex: 1; }
+.editor-card .name { font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.editor-card .sub { font-size: 10.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.editor-card .btn { flex: none; }
+
+/* Providers */
+.provider-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 12px; }
+.provider-grid > .card { margin-top: 0; }
+.provider-card .desc { font-size: 11.5px; color: var(--text-3); margin-top: 6px; }
+.takeover-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-2); }
+.provider-warn { font-size: 11px; color: var(--warning); margin-top: 8px; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.switch-row:last-child { border-bottom: 0; }
+.switch-row .text { display: flex; flex-direction: column; gap: 2px; }
+.switch-row .text strong { font-size: 13px; font-weight: 500; }
+.switch-row .text span { font-size: 11.5px; color: var(--text-3); }
+
+.modal-foot .spacer { flex: 1; }
+.modal-error {
+  padding: 9px 12px; border-radius: 8px; background: var(--danger-soft);
+  color: var(--danger); font-size: 12px; margin-top: 14px;
+}
+.form-grid .switch-row { padding: 4px 0; border-bottom: 0; }
+
+/* Settings */
+.settings-list { padding: 4px 20px; }
+.chip-tabs { margin-top: 4px; }
+.data-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.data-row:last-child { border-bottom: 0; }
+.data-row .grow { font-size: 12.5px; color: var(--text-2); }
+.data-row .path { word-break: break-all; }
+.settings-note { font-size: 11px; color: var(--text-3); margin-top: 10px; line-height: 1.7; }
+
+/* Placeholders and task board preview */
+.placeholder-wrap { max-width: 860px; }
+.placeholder-lead { font-size: 13px; color: var(--text-2); line-height: 1.75; margin: 0 0 20px; }
+.phase-badge { font-size: 11px; color: var(--primary-text); background: var(--primary-soft); border-radius: 999px; padding: 2px 9px; }
+.kanban-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.kanban-col { border: 1px solid var(--border); border-radius: 10px; background: var(--bg-input); padding: 12px; min-height: 170px; }
+.kanban-col h4 { margin: 0 0 10px; font-size: 12px; color: var(--text-2); display: flex; justify-content: space-between; }
+.kanban-task {
+  border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elevated);
+  padding: 10px; font-size: 12px; margin-bottom: 8px;
+}
+.kanban-task .meta { margin-top: 6px; font-size: 10.5px; color: var(--text-3); display: flex; gap: 8px; flex-wrap: wrap; }
+.kanban-task.done { opacity: .62; }
+.feature-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-2); line-height: 2; }
+.help-steps { counter-reset: step; display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.help-steps li { display: flex; gap: 12px; font-size: 12.5px; color: var(--text-2); line-height: 1.7; }
+.help-steps li::before {
+  counter-increment: step; content: counter(step);
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; background: var(--primary-soft); color: var(--primary-text); font-size: 11px; font-weight: 600;
+}
+.code-note { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
+
+/* Empty-state inline action */
+.empty .btn { margin-top: 8px; }
+
+@media (max-width: 1100px) {
+  .kanban-preview { grid-template-columns: 1fr; }
+  .provider-grid, .cli-grid { grid-template-columns: 1fr; }
+}

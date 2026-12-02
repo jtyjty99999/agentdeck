@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgentDeck — 交互原型</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="window">
+    <header class="titlebar">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="tl red"></span><span class="tl yellow"></span><span class="tl green"></span>
+      </div>
+      <div class="titlebar-title">AgentDeck</div>
+      <div class="titlebar-spacer"></div>
+    </header>
+
+    <div class="topbar">
+      <button class="icon-btn" id="collapseBtn" data-action="toggle-sidebar" aria-label="折叠侧栏" title="折叠侧栏"></button>
+      <div class="top-center">
+        <div class="top-segment" role="tablist" aria-label="工作区切换">
+          <button class="top-seg" data-action="top-tab" data-top="hub">Hub</button>
+          <button class="top-seg" data-action="top-tab" data-top="code">Code</button>
+          <button class="top-seg muted" data-action="top-tab" data-top="remote">Remote</button>
+        </div>
+      </div>
+      <div class="top-right">
+        <button class="icon-btn" id="themeBtn" data-action="toggle-theme" aria-label="切换主题" title="切换主题"></button>
+        <button class="user-chip" data-action="user-menu" title="本地模式 · 点击退出">
+          <span class="avatar">姜</span>
+          <span class="user-name">jiangtianyi</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span></div>
+          <div class="brand-text">
+            <div class="brand-name">AgentDeck</div>
+            <div class="brand-sub">AI 智能体控制台</div>
+          </div>
+        </div>
+        <nav class="nav" id="nav"></nav>
+      </aside>
+
+      <main class="main">
+        <div class="page-head"><h1 id="pageTitle">CLI 配置</h1><div id="pageActions"></div></div>
+        <div class="content" id="content"></div>
+      </main>
+    </div>
+
+    <footer class="statusbar" id="statusbar"></footer>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="pages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
